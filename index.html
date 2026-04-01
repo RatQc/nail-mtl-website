@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail MTL | Premium Nail Salon</title>
+    
+    <!-- Tailwind CSS (Does all the styling automatically) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Settings for our Animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fade in animation setup */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Background blob animation */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        
+        /* Hide scrollbar for clean look */
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body class="min-h-screen bg-white text-gray-900 font-sans selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-pink-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-6 h-6 text-pink-500"></i>
+                Nail MTL.
+            </div>
+            <button class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2.5 rounded-full font-semibold transition-all hover:scale-105 shadow-md">
+                Book an appointment
+            </button>
+        </div>
+    </nav>
+
+    <main class="pt-24">
+        
+        <!-- Hero Section -->
+        <section class="max-w-6xl mx-auto px-6 py-16 md:py-24 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 space-y-8 z-10 fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-pink-50 text-pink-600 rounded-full font-medium text-sm border border-pink-100 mb-4">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> Plateau Mont-Royal, Montreal
+                </div>
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                    Montreal's most <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-rose-400">vibe-forward</span> nail art studio.
+                </h1>
+                <p class="text-xl text-gray-600 leading-relaxed fade-in" style="transition-delay: 100ms;">
+                    Flawless manicures, custom gel art, and a relaxing atmosphere designed to make you feel as good as your hands look.
+                </p>
+                <div class="fade-in" style="transition-delay: 200ms;">
+                    <button class="group bg-pink-500 hover:bg-pink-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-lg shadow-pink-200 flex items-center gap-3">
+                        Book an appointment
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative w-full fade-in" style="transition-delay: 300ms;">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-pink-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob"></div>
+                <div class="absolute top-0 right-32 w-72 h-72 bg-yellow-200 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000"></div>
+                
+                <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=2069&auto=format&fit=crop" alt="Beautiful minimal nail art" class="relative rounded-3xl border-4 border-white shadow-2xl z-10 w-full h-[500px] object-cover object-center"/>
+                
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl border-2 border-pink-100 shadow-xl z-20 flex items-center gap-3 animate-bounce-slow">
+                    <div class="bg-green-100 p-2 rounded-full">
+                        <i data-lucide="star" class="w-6 h-6 text-green-600 fill-current"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm">4.9/5 Rating</p>
+                        <p class="text-xs text-gray-500">Based on 300+ reviews</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof -->
+        <section class="border-y border-pink-50 bg-pink-50/30 py-10">
+            <div class="max-w-6xl mx-auto px-6 text-center">
+                <p class="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-6">Trusted by & Featured in</p>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale">
+                    <div class="text-xl md:text-2xl font-black text-gray-700">MTL Blog</div>
+                    <div class="text-xl md:text-2xl font-black text-gray-700">Elle Québec</div>
+                    <div class="text-xl md:text-2xl font-black text-gray-700">Cult MTL</div>
+                    <div class="text-xl md:text-2xl font-black text-gray-700">Clin d'œil</div>
+                    <div class="text-xl md:text-2xl font-black text-gray-700">Narcity</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="max-w-6xl mx-auto px-6 py-24">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-16 fade-in">Why we're your new favorite spot.</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="group bg-white border-2 border-gray-100 hover:border-pink-200 hover:bg-pink-50 p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 fade-in" style="transition-delay: 0ms;">
+                    <div class="bg-pink-100 text-pink-600 w-12 h-12 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="sparkles"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Custom Nail Art</h3>
+                    <p class="text-gray-600 text-sm">Bring your Pinterest board. If you can dream it, we can paint it.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="group bg-white border-2 border-gray-100 hover:border-pink-200 hover:bg-pink-50 p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 fade-in" style="transition-delay: 100ms;">
+                    <div class="bg-pink-100 text-pink-600 w-12 h-12 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="shield-check"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Premium Quality</h3>
+                    <p class="text-gray-600 text-sm">We exclusively use non-toxic, long-lasting builder gels and polishes.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="group bg-white border-2 border-gray-100 hover:border-pink-200 hover:bg-pink-50 p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 fade-in" style="transition-delay: 200ms;">
+                    <div class="bg-pink-100 text-pink-600 w-12 h-12 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="heart"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Healthy Nails First</h3>
+                    <p class="text-gray-600 text-sm">We focus on the integrity of your natural nail, no damaging drills.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="group bg-white border-2 border-gray-100 hover:border-pink-200 hover:bg-pink-50 p-8 rounded-3xl transition-all duration-300 hover:-translate-y-2 fade-in" style="transition-delay: 300ms;">
+                    <div class="bg-pink-100 text-pink-600 w-12 h-12 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="coffee"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Cozy Aesthetic</h3>
+                    <p class="text-gray-600 text-sm">Sip complimentary matcha or bubbly while you get pampered.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="bg-gray-50 py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-16 fade-in">The girls are talking.</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Review 1 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 fade-in" style="transition-delay: 0ms;">
+                        <div class="flex gap-1 text-yellow-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">"The best structured manicure in Montreal! My nails lasted 4 weeks without a single chip."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?img=47" class="w-12 h-12 rounded-full object-cover" />
+                            <div><p class="font-bold text-sm">Chloe S.</p><p class="text-xs text-gray-500">Regular Client</p></div>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 fade-in" style="transition-delay: 150ms;">
+                        <div class="flex gap-1 text-yellow-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">"Obsessed with the custom pearl art they did for my wedding. Everything was absolutely perfect."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?img=43" class="w-12 h-12 rounded-full object-cover" />
+                            <div><p class="font-bold text-sm">Sarah M.</p><p class="text-xs text-gray-500">Bride-to-be</p></div>
+                        </div>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 fade-in" style="transition-delay: 300ms;">
+                        <div class="flex gap-1 text-yellow-400 mb-4">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">"Finally a place that cares about nail health. My natural nails have never been stronger."</p>
+                        <div class="flex items-center gap-4">
+                            <img src="https://i.pravatar.cc/150?img=49" class="w-12 h-12 rounded-full object-cover" />
+                            <div><p class="font-bold text-sm">Emma T.</p><p class="text-xs text-gray-500">Gel-X Fan</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="max-w-5xl mx-auto px-6 py-24 fade-in">
+            <div class="bg-pink-500 rounded-[3rem] p-12 text-center text-white shadow-2xl shadow-pink-200 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-pink-400 rounded-full mix-blend-screen opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-pink-600 rounded-full mix-blend-multiply opacity-50 translate-y-1/2 -translate-x-1/2"></div>
+                
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6 relative z-10">Ready for your dream nails?</h2>
+                <p class="text-pink-100 text-lg mb-10 max-w-xl mx-auto relative z-10">Spots fill up quick. Grab your coffee, pick your inspo pic, and come hang out with us.</p>
+                <button class="bg-white text-pink-600 px-10 py-4 rounded-full font-bold text-lg transition-all hover:scale-105 shadow-xl relative z-10">
+                    Book an appointment
+                </button>
+            </div>
+        </section>
+
+        <!-- Pricing & Contact Form -->
+        <section class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            
+            <!-- Pricing -->
+            <div>
+                <h2 class="text-3xl font-extrabold mb-8 fade-in">Our Services</h2>
+                <div class="space-y-6">
+                    <!-- Plan 1 -->
+                    <div class="p-6 rounded-3xl border-2 border-gray-100 bg-white hover:-translate-y-1 transition-all fade-in" style="transition-delay: 0ms;">
+                        <div class="flex justify-between items-end mb-4">
+                            <h3 class="text-xl font-bold">Classic Gel Mani</h3>
+                            <p class="text-2xl font-black text-pink-500">$55</p>
+                        </div>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-pink-400"></i> Detailed cuticle care</li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-pink-400"></i> Solid color gel polish</li>
+                        </ul>
+                        <button class="w-full py-3 rounded-xl font-bold transition-colors bg-gray-100 text-gray-800 hover:bg-gray-200">Select</button>
+                    </div>
+
+                    <!-- Plan 2 (Highlighted) -->
+                    <div class="p-6 rounded-3xl border-2 border-pink-400 bg-pink-50/50 relative hover:-translate-y-1 transition-all fade-in" style="transition-delay: 100ms;">
+                        <span class="absolute -top-3 left-6 bg-pink-500 text-white text-xs font-bold px-3 py-1 rounded-full">Best Value</span>
+                        <div class="flex justify-between items-end mb-4">
+                            <h3 class="text-xl font-bold">The Artiste</h3>
+                            <p class="text-2xl font-black text-pink-500">$85</p>
+                        </div>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-pink-400"></i> Structured builder gel</li>
+                            <li class="flex items-center gap-2 text-sm text-gray-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-pink-400"></i> Custom art (up to 4 fingers)</li>
+                        </ul>
+                        <button class="w-full py-3 rounded-xl font-bold transition-colors bg-pink-500 text-white hover:bg-pink-600">Select</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="fade-in">
+                <h2 class="text-3xl font-extrabold mb-8">Got a question?</h2>
+                <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 shadow-sm">
+                    <p class="text-gray-600 mb-6">Have a specific design in mind? Drop us a note.</p>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Name</label>
+                            <input type="text" placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-400 focus:ring-2 outline-none bg-gray-50 focus:bg-white" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+                            <input type="email" placeholder="jane@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-pink-400 focus:ring-2 outline-none bg-gray-50 focus:bg-white" />
+                        </div>
+                        <button type="button" class="w-full bg-gray-900 hover:bg-black text-white px-6 py-4 rounded-xl font-bold transition-all">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="bg-gray-50 py-24">
+            <div class="max-w-3xl mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12 fade-in">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden fade-in faq-item">
+                        <button class="w-full px-6 py-5 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                            <span class="font-bold text-lg">How long does a Gel-X set usually last?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-pink-500 transition-transform duration-300"></i>
+                        </button>
+                        <div class="px-6 hidden faq-answer text-gray-600 pb-5">
+                            With proper care, our extensions typically last between 3 to 4 weeks before needing a new set.
+                        </div>
+                    </div>
+                    <!-- FAQ 2 -->
+                    <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden fade-in faq-item">
+                        <button class="w-full px-6 py-5 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                            <span class="font-bold text-lg">Can I bring an inspiration picture?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-pink-500 transition-transform duration-300"></i>
+                        </button>
+                        <div class="px-6 hidden faq-answer text-gray-600 pb-5">
+                            Absolutely! Bringing your Pinterest board or Instagram saves helps us nail exactly what you're looking for.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t-8 border-pink-500">
+        <div class="max-w-6xl mx-auto px-6 text-center md:text-left">
+            <h4 class="text-2xl font-extrabold mb-4 flex items-center justify-center md:justify-start gap-2">
+                <i data-lucide="sparkles" class="text-pink-400 w-6 h-6"></i> Nail MTL.
+            </h4>
+            <p class="text-gray-400 mb-8 max-w-md mx-auto md:mx-0">Redefining the nail salon experience in Montreal with premium products, custom art, and unbeatable vibes.</p>
+            <p class="text-sm text-gray-500">&copy; 2024 Nail MTL. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript to make things work -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // FAQ Toggle Logic
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if(answer.classList.contains('hidden')) {
+                answer.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answer.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Scroll Fade-in Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
